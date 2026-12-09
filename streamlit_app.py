@@ -16,7 +16,9 @@ st.write('The name of your Smoothie will be: ', name_on_order)
 
 cnx = st.connection("snowflake")
 session = cnx.session()
-my_dataframe = session.table("smoothies.public.fruit_options").select(col('FRUIT_NAME'))
+my_dataframe = session.table("smoothies.public.fruit_options").select(col('FRUIT_NAME'),col('search_on'))
+st.dataframe(data=my_dataframe, use_container_width = true)
+st.stop()
 
 ingredients_list = st.multiselect('Choose up to ingredients :', my_dataframe, max_selections= 5 )
 
